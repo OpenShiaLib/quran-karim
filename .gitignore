@@ -1,0 +1,8 @@
+# build outputs
+node_modules/
+dist/
+.astro/
+.cache/
+*.log
+
+# keep sources tracked; content/site/pdf/locales will be tracked when created

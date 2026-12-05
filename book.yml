@@ -1,0 +1,20 @@
+slug: quran-karim
+source_id: 925
+source_key: "925-fa-ghoran-karim-tafkik-bar-asase-sore"
+title:
+  original: "قرآن كريم"
+  en: "Al-Quran al-Karim"
+author:
+  original: "جمعی از نویسندگان"
+language: "fa"
+volume_count: 1
+license: free-publication (as declared by the collection; verify per volume before redistribution)
+status: raw-source
+outputs:
+  web: planned   # Astro static site from content/
+  pdf: planned   # context-lmtx, printable
+  translations: planned  # top-10 world languages, glossary-aligned
+provenance:
+  downloaded_via: ghbook_downloader.py (original URL not recorded)
+  archived_at: 2026-12-05
+  source_files_kept_verbatim: true

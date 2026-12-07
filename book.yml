@@ -9,7 +9,7 @@ author:
 language: "fa"
 volume_count: 1
 license: free-publication (as declared by the collection; verify per volume before redistribution)
-status: raw-source
+status: published
 outputs:
   web: planned   # Astro static site from content/
   pdf: planned   # context-lmtx, printable

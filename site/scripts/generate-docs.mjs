@@ -270,7 +270,10 @@ function renderChapter(ch, index) {
 function renderIndex(lang, book, title) {
   const chapters = book.chapters || [];
   const t = ui(lang);
-  const slugOf = (i) => `/${lang}/${String(i + 1).padStart(3, '0')}-${chapters[i].id}/`;
+  // Relative: this page sits at /<lang>/, and the site is served under
+  // /<repo>/ on GitHub Pages. An absolute /ar/001… would leave the project
+  // path and 404 — that is exactly what made every chapter link dead.
+  const slugOf = (i) => `./${String(i + 1).padStart(3, '0')}-${chapters[i].id}/`;
 
   // hero actions: Starlight renders these natively from frontmatter.
   // Both always appear — the assets are published to GitHub Releases by
@@ -503,10 +506,18 @@ for (const { lang, translated } of langs) {
   // the switcher never 404s — but it must NOT show the source text under a
   // foreign label. Each page says so and links to the original.
   if (!translated) {
+    // Splash template: no sidebar. A placeholder page says one sentence,
+    // but a sidebar carrying every chapter would make it 300 KB — across
+    // nine placeholder languages that is gigabytes, and GitHub Pages stops
+    // deploying (bahar-al-anvar: 5.8 GB, deploy timed out).
     const stub = (title, body) =>
-      `---\ntitle: "${mdInline(title)}"\ndescription: "${mdInline(t.notYet)}"\n---\n${body}\n`;
+      `---\ntitle: "${mdInline(title)}"\ndescription: "${mdInline(t.notYet)}"\n` +
+      `template: splash\n` +
+      `hero:\n  title: "${mdInline(title)}"\n` +
+      `  tagline: "${mdInline(t.notYet)}"\n---\n${body}\n`;
+    // also relative: these pages live at /<lang>/, one level below the root
     const toOriginal = (slug) =>
-      `> **${t.notYet}**\n>\n> [${t.readOriginal}](/${SOURCE}/${slug})\n`;
+      `> **${t.notYet}**\n>\n> [${t.readOriginal}](../${SOURCE}/${slug})\n`;
 
     writeFileSync(join(dir, 'index.md'),
       stub(book.title || book.slug,

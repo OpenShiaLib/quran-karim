@@ -33,9 +33,20 @@ const OUT = 'src/content/docs';
 // GitHub Release with stable asset names, so the buttons below keep working
 // across versions. See tools/publish_exports.py.
 const OWNER = process.env.ESHIA_GITHUB_OWNER || 'OpenShiaLib';
+// Which export form this book ships, written by build_site.py from
+// book.yml + the chapter volumes: 'volumes' means the single oversized
+// EPUB/PDF were replaced by a ZIP holding one file per volume.
+let EXPORTS = 'single';
+try {
+  EXPORTS = JSON.parse(readFileSync('src/data/_meta.json', 'utf8')).exports
+    || 'single';
+} catch { /* first run, no meta yet */ }
 const releaseUrl = (slug, lang, ext) =>
   `https://github.com/${OWNER}/${slug}/releases/latest/download/`
   + `${slug}-${lang}.${ext}`;
+const volumesUrl = (slug, lang) =>
+  `https://github.com/${OWNER}/${slug}/releases/latest/download/`
+  + `${slug}-${lang}-volumes.zip`;
 
 
 // Reader-facing strings. Everything the site SAYS must be in the language
@@ -45,7 +56,8 @@ const UI = {
     chapters: (n) => `${n} فصلاً`,
     pages: (n) => `${n} صفحة طباعية`,
     notes: (n) => `${n} حاشية`,
-    dlEpub: 'تنزيل EPUB', dlPdf: 'تنزيل PDF',
+    dlEpub: 'تنزيل EPUB',
+    dlVolumes: 'تنزيل المجلدات (ZIP)', dlPdf: 'تنزيل PDF',
     fullToc: (n) => `الفهرست الكامل (${n} فصلاً)`,
     notice: 'هذا النص يُنشر مجردًا كمرجعٍ للبحث، دون أي حكمٍ على محتواه. نشرُه لا يعني التأييدَ ولا التوصيةَ ولا دعوةً إلى الاعتقاد أو العمل.',
     read: 'متن الفصل',
@@ -56,7 +68,8 @@ const UI = {
     chapters: (n) => `${n} فصل`,
     pages: (n) => `${n} صفحهٔ چاپی`,
     notes: (n) => `${n} پاورقی`,
-    dlEpub: 'دانلود EPUB', dlPdf: 'دانلود PDF',
+    dlEpub: 'دانلود EPUB',
+    dlVolumes: 'دانلود جلدها (ZIP)', dlPdf: 'دانلود PDF',
     fullToc: (n) => `فهرست کامل (${n} فصل)`,
     notice: 'این متن صرفاً به‌عنوان مرجعِ پژوهشی و بدون داوری دربارهٔ محتوای آن منتشر شده است. انتشار آن به معنای تأیید، توصیه یا دعوت به باور یا عمل نیست.',
     read: 'متن فصل',
@@ -67,7 +80,8 @@ const UI = {
     chapters: (n) => `${n} فصل`,
     pages: (n) => `${n} صفحاتِ چاپی`,
     notes: (n) => `${n} پاورقی`,
-    dlEpub: 'ڈاؤن لوڈ EPUB', dlPdf: 'ڈاؤن لوڈ PDF',
+    dlEpub: 'ڈاؤن لوڈ EPUB',
+    dlVolumes: 'جلدات ڈاؤن لوڈ کریں (ZIP)', dlPdf: 'ڈاؤن لوڈ PDF',
     fullToc: (n) => `مکمل فہرست (${n} فصل)`,
     notice: 'یہ متن صرف تحقیق کے حوالے کے طور پر شائع کیا گیا ہے؛ اس کا شائع کرنا تائید یا ترغیب نہیں۔',
     read: 'متنِ فصل',
@@ -144,7 +158,8 @@ const UI = {
     chapters: (n) => `${n} chapters`,
     pages: (n) => `${n} print pages`,
     notes: (n) => `${n} footnotes`,
-    dlEpub: 'Download EPUB', dlPdf: 'Download PDF',
+    dlEpub: 'Download EPUB',
+    dlVolumes: 'Download all volumes (ZIP)', dlPdf: 'Download PDF',
     fullToc: (n) => `Full contents (${n} chapters)`,
     notice: 'This text is published purely as a research reference, without judgement of its content. Publication is not endorsement, recommendation, or an invitation to believe or to act.',
     read: 'Read chapter',
@@ -178,7 +193,8 @@ function mdInline(s) {
 let noteSeq = 0;
 const nextNoteId = () => `f${++noteSeq}`;
 
-function renderChapter(ch, index) {
+function renderChapter(ch, index, lang) {
+  const t = ui(lang);
   const lines = [];
   const notes = [];   // {uid, text}
   noteSeq = 0;
@@ -229,7 +245,16 @@ function renderChapter(ch, index) {
         break;
       }
       case 'image': {
-        lines.push(`*[${md(b.alt || 'image')}]*`);
+        // The figure is copied to public/media/ by build_site.py. A chapter
+        // page sits at /<base>/<lang>/<chapter>/, so two levels up reaches
+        // the site root — which keeps the path correct under the /<repo>/
+        // base that a GitHub Pages project site needs.
+        if (b.media) {
+          const name = String(b.media).split('/').pop();
+          lines.push(`<img src="../../media/${name}" alt="${esc(b.alt || '')}" class="eshia-figure" />`);
+        } else {
+          lines.push(`*[${md(b.alt || 'image')}]*`);
+        }
         lines.push('');
         break;
       }
@@ -258,9 +283,24 @@ function renderChapter(ch, index) {
     }
   }
 
-  // footnote definitions — one per note, at the end of the chapter
-  if (notes.length) {
-    for (const n of notes) lines.push(`[^${n.uid}]: ${md(n.text || '')}`);
+  // A Markdown footnote definition with no reference in the body is dropped
+  // by remark. This edition set its references in the margin and printed no
+  // in-text marker, so almost every note would vanish — show those as a
+  // visible note block instead, exactly like the heading notes above. Notes
+  // that DO carry a marker stay real Markdown footnotes.
+  const bodySoFar = lines.join('\n');
+  const stray = notes.filter((n) => !bodySoFar.includes(`[^${n.uid}]`));
+  const linked = notes.filter((n) => bodySoFar.includes(`[^${n.uid}]`));
+
+  if (stray.length) {
+    lines.push('<div class="eshia-heading-notes">');
+    lines.push(`<p class="eshia-notes-label">${md(t.notes(stray.length))}</p>`);
+    for (const n of stray) lines.push(`<p>${md(n.text || '')}</p>`);
+    lines.push('</div>');
+    lines.push('');
+  }
+  if (linked.length) {
+    for (const n of linked) lines.push(`[^${n.uid}]: ${md(n.text || '')}`);
     lines.push('');
   }
 
@@ -278,14 +318,18 @@ function renderIndex(lang, book, title) {
   // hero actions: Starlight renders these natively from frontmatter.
   // Both always appear — the assets are published to GitHub Releases by
   // tools/publish_exports.py rather than copied into the repository.
-  const actions = [
-    `    - text: ${t.dlEpub}
+  const actions = EXPORTS === 'volumes'
+    ? [`    - text: ${t.dlVolumes}
+      link: ${volumesUrl(book.slug, lang)}
+      icon: download`]
+    : [
+        `    - text: ${t.dlEpub}
       link: ${releaseUrl(book.slug, lang, 'epub')}
       icon: download`,
-    `    - text: ${t.dlPdf}
+        `    - text: ${t.dlPdf}
       link: ${releaseUrl(book.slug, lang, 'pdf')}
       icon: download`,
-  ];
+      ];
   const actionsBlock = actions.length ? `  actions:\n${actions.join('\n')}` : '';
 
   // Plain Markdown only. This file is `.md`, not `.mdx`: ESM imports are not
@@ -543,7 +587,7 @@ for (const { lang, translated } of langs) {
 
   my.chapters.forEach((ch, i) => {
     const slug = `${String(i + 1).padStart(3, '0')}-${ch.id}`;
-    writeFileSync(join(dir, `${slug}.md`), renderChapter(ch, i), 'utf8');
+    writeFileSync(join(dir, `${slug}.md`), renderChapter(ch, i, lang), 'utf8');
   });
 
   console.log(`[generate-docs] ${lang}: ${my.chapters.length} chapters -> ${dir}`);

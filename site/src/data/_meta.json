@@ -7,5 +7,6 @@
   ],
   "source_language": "fa",
   "author": "جمعی از نویسندگان",
-  "volumes": 1
+  "volumes": 1,
+  "exports": "single"
 }

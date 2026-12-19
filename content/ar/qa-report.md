@@ -1,4 +1,4 @@
-# Source QA — quran-karim (fa)
+# Source QA — quran-karim (ar)
 
 **Verdict:** source QA clean
 

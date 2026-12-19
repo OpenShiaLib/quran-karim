@@ -1,9 +1,9 @@
 {
  "schema": "eshia.content/v1",
  "slug": "quran-karim",
- "language": "fa",
+ "language": "ar",
  "direction": "rtl",
- "source_language": "fa",
+ "source_language": "ar",
  "source_files": [
   "925-fa-ghoran-karim-tafkik-bar-asase-sore.epub"
  ],

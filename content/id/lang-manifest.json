@@ -1,0 +1,21 @@
+{
+ "schema": "eshia.lang-branch/v1",
+ "language": "id",
+ "label": "Bahasa Indonesia",
+ "source_language": "ar",
+ "translator": null,
+ "model": "recorded in segments.json",
+ "contents": {
+  "chapters": 116,
+  "blocks": 706
+ },
+ "files": [
+  {
+   "file": "book.json",
+   "bytes": 1095265,
+   "sha256": "e5c6380d0cdca53d8bd7e64e1f4561a78c5cc1733e1b4ec26682322480c7e5b0"
+  }
+ ],
+ "created": "2026-12-20",
+ "note": "Translation of content/ar/ from the main branch. Read back by tools/bookio.py; never merged into main."
+}

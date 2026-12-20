@@ -35,3 +35,17 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Noto Serif Devanagari';
+  src: url('/quran-karim/fonts/NotoSerifDevanagari.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('/quran-karim/fonts/NotoSerifSC.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}

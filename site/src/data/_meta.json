@@ -3,9 +3,18 @@
   "title": "Al-Quran al-Karim",
   "description": "Al-Quran al-Karim — جمعی از نویسندگان. Free-licence reference edition; publication is not endorsement.",
   "languages": [
-    "fa"
+    "ar",
+    "en",
+    "es",
+    "fa",
+    "fr",
+    "hi",
+    "pt",
+    "ru",
+    "ur",
+    "zh"
   ],
-  "source_language": "fa",
+  "source_language": "ar",
   "author": "جمعی از نویسندگان",
   "volumes": 1,
   "exports": "single"

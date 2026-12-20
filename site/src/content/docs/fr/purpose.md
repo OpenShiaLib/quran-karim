@@ -1,14 +1,22 @@
 ---
-title: "Cette langue n'est pas encore traduite."
-description: "Cette langue n'est pas encore traduite."
-template: splash
-hero:
-  title: "Cette langue n'est pas encore traduite."
-  tagline: "Cette langue n'est pas encore traduite."
+title: "Objet et règles"
+description: "La publication n'est pas une approbation."
 ---
-Ce texte est publié uniquement comme référence de recherche, sans jugement de son contenu. Publier ne vaut pas approbation, recommandation ou invitation à croire ou à agir.
+# Objet de cette archive
 
-> **Cette langue n'est pas encore traduite.**
->
-> [Lire le texte original](../ar/purpose)
+Une **archive de référence** du texte original d'œuvres dont la licence de
+publication est libre, afin que les chercheurs puissent **vérifier les faits
+dans les livres eux-mêmes**.
 
+## Ce que ce texte n'est pas
+
+- Une **approbation** de son contenu, de ses thèses ou de ses arguments.
+- Une **recommandation ou une invitation** à agir ou à croire.
+- Un **jugement** sur une école, une confession, un courant ou une personne.
+- Une **censure**, suppression ou modification sémantique du texte.
+- Une **affiliation** avec les auteurs, les transmetteurs ou les institutions sources.
+
+> **La publication n'est pas une approbation.** Le texte est reproduit sans modification.
+
+L'interprétation et l'usage relèvent du lecteur. Ces textes datent de décennies
+ou de siècles et doivent être lus dans leur contexte historique.

@@ -1,14 +1,22 @@
 ---
-title: "This language is not translated yet."
-description: "This language is not translated yet."
-template: splash
-hero:
-  title: "This language is not translated yet."
-  tagline: "This language is not translated yet."
+title: "Purpose & rules"
+description: "Publication is not endorsement."
 ---
-This text is published purely as a research reference, without judgement of its content. Publication is not endorsement, recommendation, or an invitation to believe or to act.
+# Purpose of this archive
 
-> **This language is not translated yet.**
->
-> [Read the original text](../ar/purpose)
+A **reference archive** of the original text of works whose publication
+licence is free, so researchers can **verify claims against the books
+themselves**.
 
+## What this is not
+
+- **Approval** of the content, claims or arguments.
+- **A recommendation or invitation** to act or to believe.
+- **A judgement** about any sect, school, stream or person.
+- **Censorship**, deletion, or semantic editing of the text.
+- **Affiliation** with the authors, narrators or source institutions.
+
+> **Publication is not endorsement.** The text is reproduced verbatim.
+
+Interpretation and use are the reader's responsibility. The material dates
+back decades or centuries and must be read in its historical context.

@@ -50,6 +50,16 @@
       "label": "हिन्दी",
       "dir": "ltr",
       "translated": true
+    },
+    "ja": {
+      "label": "日本語",
+      "dir": "ltr",
+      "translated": true
+    },
+    "id": {
+      "label": "Bahasa Indonesia",
+      "dir": "ltr",
+      "translated": true
     }
   }
 }

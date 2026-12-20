@@ -33,7 +33,7 @@ It is **not** approval of the content, a recommendation to believe or act on it,
 | Footnote references | 1 |
 | Original print pages | 507 |
 | Words | 95,105 |
-| Languages in this repository | `ar`, `en`, `es`, `fa`, `fr`, `hi`, `pt`, `ru`, `ur`, `zh` |
+| Languages in this repository | `ar`, `en`, `es`, `fa`, `fr`, `hi`, `id`, `ja`, `pt`, `ru`, `ur`, `zh` |
 
 Numbers are counted from `content/ar/book.json`, the single source of truth for every build.
 
@@ -44,6 +44,8 @@ Numbers are counted from `content/ar/book.json`, the single source of truth for 
 - `fa` (Persian) — on branch `lang/fa`
 - `fr` (French) — on branch `lang/fr`
 - `hi` (Hindi) — on branch `lang/hi`
+- `id` (Indonesian) — on branch `lang/id`
+- `ja` (Japanese) — on branch `lang/ja`
 - `pt` (Portuguese) — on branch `lang/pt`
 - `ru` (Russian) — on branch `lang/ru`
 - `ur` (Urdu) — on branch `lang/ur`
